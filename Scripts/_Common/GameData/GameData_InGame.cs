@@ -6,6 +6,7 @@ using UnityEngine;
 public class DataInGameCharacter
 {
     //
+    public int pId { private set; get; }
     public EAllyType pAllyType { private set; get; }
     public DataCharacter pData { private set; get; }
     public ESpawnPoint pSpawnPoint { private set; get; }

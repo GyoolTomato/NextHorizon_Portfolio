@@ -33,6 +33,9 @@ public class Panel_Title : Panel_Base
     public override void Init()
     {
         //
+        base.Init();
+
+        //
         _version.text = string.Format("v{0}", Application.version);
 
         //

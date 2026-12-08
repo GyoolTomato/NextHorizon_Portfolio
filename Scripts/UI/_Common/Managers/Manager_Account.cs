@@ -201,6 +201,9 @@ public class Manager_Account : Singleton<Manager_Account>
 
         //
         SetLoginType(ELoginType.None);
+
+        //
+        Manager_Game.ChangeScene(ESceneType.Logo);
     }
 
     /// <summary>

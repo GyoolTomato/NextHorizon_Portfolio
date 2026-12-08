@@ -25,8 +25,8 @@ public class Com_CharacterInfo_Info_Skills_Slot : Com_Base
         _tableInfo = _103_CharacterSkills.GetItem(key);
 
         //
-        _activeSkillFrame.SetActive(_tableInfo.type == ESkillType.ActiveSkill);
-        _passiveSkillFrame.SetActive(_tableInfo.type == ESkillType.PassiveSkill);
+        _activeSkillFrame.SetActive(_tableInfo.form == ESkillForm.ActiveSkill);
+        _passiveSkillFrame.SetActive(_tableInfo.form == ESkillForm.PassiveSkill);
         _icon.sprite = Manager_Resources.Instance.GetIconSprite(_tableInfo.key);
     }
 
@@ -54,13 +54,13 @@ public class Com_CharacterInfo_Info_Skills_Slot : Com_Base
         //
         var header = string.Empty;
         var colorCode = string.Empty;
-        switch (_tableInfo.type)
+        switch (_tableInfo.form)
         {
-            case ESkillType.ActiveSkill:
+            case ESkillForm.ActiveSkill:
                 header = "<color=#9932CC>[액티브 스킬]</color>";
                 colorCode = "#9932CC";
                 break;
-            case ESkillType.PassiveSkill:
+            case ESkillForm.PassiveSkill:
                 header = "<color=#4169E1>[패시브 스킬]</color>";
                 colorCode = "#4169E1";
                 break;

@@ -35,6 +35,10 @@ namespace Data
         public List<_112_ArmorLevel.Values> _list_112_ArmorLevel = new List<_112_ArmorLevel.Values>();
         public Dictionary<int, _113_Projectile.Values> _dic_113_Projectile = new Dictionary<int, _113_Projectile.Values>();
         public List<_113_Projectile.Values> _list_113_Projectile = new List<_113_Projectile.Values>();
+        public Dictionary<int, _114_Skill.Values> _dic_114_Skill = new Dictionary<int, _114_Skill.Values>();
+        public List<_114_Skill.Values> _list_114_Skill = new List<_114_Skill.Values>();
+        public Dictionary<int, _115_Buff.Values> _dic_115_Buff = new Dictionary<int, _115_Buff.Values>();
+        public List<_115_Buff.Values> _list_115_Buff = new List<_115_Buff.Values>();
         public Dictionary<int, _700_StageList.Values> _dic_700_StageList = new Dictionary<int, _700_StageList.Values>();
         public List<_700_StageList.Values> _list_700_StageList = new List<_700_StageList.Values>();
         public Dictionary<int, _701_StageMonster.Values> _dic_701_StageMonster = new Dictionary<int, _701_StageMonster.Values>();
@@ -57,6 +61,8 @@ namespace Data
         public List<_906_ArmorsText.Values> _list_906_ArmorsText = new List<_906_ArmorsText.Values>();
         public Dictionary<int, _907_WeaponsText.Values> _dic_907_WeaponsText = new Dictionary<int, _907_WeaponsText.Values>();
         public List<_907_WeaponsText.Values> _list_907_WeaponsText = new List<_907_WeaponsText.Values>();
+        public Dictionary<int, _908_BuffText.Values> _dic_908_BuffText = new Dictionary<int, _908_BuffText.Values>();
+        public List<_908_BuffText.Values> _list_908_BuffText = new List<_908_BuffText.Values>();
         public Dictionary<int, _908_StageText.Values> _dic_908_StageText = new Dictionary<int, _908_StageText.Values>();
         public List<_908_StageText.Values> _list_908_StageText = new List<_908_StageText.Values>();
         public Dictionary<int, _999_SystemText.Values> _dic_999_SystemText = new Dictionary<int, _999_SystemText.Values>();
@@ -149,6 +155,18 @@ namespace Data
                 _list_113_Projectile.Add(item);
                 _dic_113_Projectile.Add(item.key, item);
             }
+            var temp_114_Skill = JsonConvert.DeserializeObject<List<_114_Skill.Values>>(Manager_Addressable.Instance.GetTable("Assets/Tables/_114_Skill.bytes").text);
+            foreach (var item in temp_114_Skill)
+            {
+                _list_114_Skill.Add(item);
+                _dic_114_Skill.Add(item.key, item);
+            }
+            var temp_115_Buff = JsonConvert.DeserializeObject<List<_115_Buff.Values>>(Manager_Addressable.Instance.GetTable("Assets/Tables/_115_Buff.bytes").text);
+            foreach (var item in temp_115_Buff)
+            {
+                _list_115_Buff.Add(item);
+                _dic_115_Buff.Add(item.key, item);
+            }
             var temp_700_StageList = JsonConvert.DeserializeObject<List<_700_StageList.Values>>(Manager_Addressable.Instance.GetTable("Assets/Tables/_700_StageList.bytes").text);
             foreach (var item in temp_700_StageList)
             {
@@ -214,6 +232,12 @@ namespace Data
             {
                 _list_907_WeaponsText.Add(item);
                 _dic_907_WeaponsText.Add(item.key, item);
+            }
+            var temp_908_BuffText = JsonConvert.DeserializeObject<List<_908_BuffText.Values>>(Manager_Addressable.Instance.GetTable("Assets/Tables/_908_BuffText.bytes").text);
+            foreach (var item in temp_908_BuffText)
+            {
+                _list_908_BuffText.Add(item);
+                _dic_908_BuffText.Add(item.key, item);
             }
             var temp_908_StageText = JsonConvert.DeserializeObject<List<_908_StageText.Values>>(Manager_Addressable.Instance.GetTable("Assets/Tables/_908_StageText.bytes").text);
             foreach (var item in temp_908_StageText)

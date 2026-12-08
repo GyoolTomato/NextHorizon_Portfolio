@@ -41,13 +41,18 @@ public class Com_Title_Logo : Com_Base, Observer.IObserver<Observer.VersionRecei
     /// <summary>
     /// 
     /// </summary>
-    public void Init()
+    public override void Init()
     {
+        //
+        base.Init();
+
         //
         Observer.ObserverTracker<Observer.VersionReceivedEvent>.Instance.Subscribe(this);
 
         //
         _isDoingCheckVersion = true;
+        _isFoundNewVersion = false;
+        _url = string.Empty;
 
         //
         ServerAPI.Instance.Send_Version((success) =>

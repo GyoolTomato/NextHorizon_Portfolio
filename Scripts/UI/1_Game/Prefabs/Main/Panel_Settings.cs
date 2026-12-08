@@ -46,8 +46,7 @@ public class Panel_Settings : Panel_Base
         {
             Manager_UI.Instance.ShowMessageBox(Manager_UI.Instance.GetTextSystem(9990012), Manager_UI.Instance.GetTextSystem(9990013), Panel_MessageBox.EType.ConfirmCancel, () =>
             {                
-                Manager_Account.Instance.LogOut();
-                Manager_Game.ChangeScene(ESceneType.Logo);
+                Manager_Account.Instance.LogOut();                
             });
         });
     }

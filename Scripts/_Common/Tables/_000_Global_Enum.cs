@@ -169,6 +169,21 @@ public enum ECharacterStats
 public enum ESkillType
 {
     None,
+    VitalWave,
+    RecoveryLink,
+    VitalProtocol,
+    ArcaneConvergence,
+    LightningStrike,
+    ArcaneReboot,
+    GaleStep,
+    BlastArrow,
+    HuntersRhythm,
+    End
+}
+
+public enum ESkillForm
+{
+    None,
     ActiveSkill,
     PassiveSkill,
     End
@@ -260,5 +275,61 @@ public enum ESpawnType
 {
     None,
     Timer,
+    End
+}
+
+public enum EBuffType
+{
+    None,
+    AtkBuff,
+    AtkNerf,
+    DefBuff,
+    DefNerf,
+    CriRateBuff,
+    CriRateNerf,
+    CriDmgBuff,
+    CriDmgNerf,
+    Healing,
+    Poison,
+    Shield,
+    DmgBuff,
+    DmgNerf,
+    AtkSpdBuff,
+    AtkSpdNerf,
+    SpeedBuff,
+    SpeedNerf,
+    AvoidBuff,
+    AvoidNerf,
+    Mana,
+    VitalWave,
+    RecoveryLink,
+    VitalProtocol,
+    ArcaneConvergence,
+    LightningStrike,
+    ArcaneReboot,
+    GaleStep,
+    BlastArrow,
+    HuntersRhythm,
+    End
+}
+
+public enum EAxes
+{
+    None,
+    X,
+    Y,
+    Z,
+    End
+}
+
+public enum ESkillTrigger
+{
+    None,
+    HealGiven,
+    HealReceived,
+    DamageDealt,
+    DamageTaken,
+    ShieldGained,
+    ShieldGranted,
     End
 }

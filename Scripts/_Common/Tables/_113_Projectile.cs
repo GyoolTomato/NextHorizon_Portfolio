@@ -10,13 +10,17 @@ public class _113_Projectile
         public int key { private set; get; }
         public float speed { private set; get; }
         public float lifeTime { private set; get; }
+        public EAxes loopAxis { private set; get; }
+        public float loopSpeed { private set; get; }
 
         [JsonConstructor]
-        public Values(int key,float speed,float lifeTime)
+        public Values(int key,float speed,float lifeTime,EAxes loopAxis,float loopSpeed)
         {
             this.key = key;
             this.speed = speed;
             this.lifeTime = lifeTime;
+            this.loopAxis = loopAxis;
+            this.loopSpeed = loopSpeed;
         }
     }
 

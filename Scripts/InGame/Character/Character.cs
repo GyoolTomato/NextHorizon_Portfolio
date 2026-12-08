@@ -11,7 +11,7 @@ using UnityEngine.TextCore.Text;
 public class Character : MonoBehaviour
 {
     //
-    [SerializeField] Collider _collider;
+    [SerializeField] Collider2D _collider;
     [SerializeField] Animator _animator;
     [SerializeField] Transform _pivotAnim;
     [SerializeField] Transform _attackPoint;
@@ -27,6 +27,7 @@ public class Character : MonoBehaviour
     //
     CharacterAnim _comAnim;
     CharacterStats _comStats;
+    SkillBase[] _skills;
 
     //
     public CharacterAnim pComAnim => _comAnim;
@@ -64,6 +65,8 @@ public class Character : MonoBehaviour
         _comStats = new CharacterStats(this);
         _pivotAnim.rotation= Manager_Playing.Instance.GetCameraTransform().rotation;
         _statusBar.Init(this);
+
+        
 
         //
         ChangeState(ECharacterState.Idle);
@@ -166,7 +169,7 @@ public class Character : MonoBehaviour
 
         var projectileObj = Manager_InGamePool.Instance.SpawnProjectile(pData.pData.pTableInfo.projectile, _attackPoint.position);
         var projectile = projectileObj.GetComponent<Projectile>();
-        projectile.Init(this, target.transform.position);
+        projectile.Init(this, 1f, target.transform.position);
     }
 
     /// <summary>
@@ -221,5 +224,11 @@ public class Character : MonoBehaviour
 
         //
         _statusBar.UpdateStat();
+
+        //
+        foreach (var item in _skills)
+        {
+            item.Update();
+        }
     }
 }

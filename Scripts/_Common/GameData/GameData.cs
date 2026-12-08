@@ -10,6 +10,7 @@ public class GameData : MonoBehaviour
     //
     public GameData_PlayerInfo pPlayerInfo   { private set; get; } = null;
     public GameData_Character pDataCharacter { private set; get; } = null;
+    public GameData_SkillBuff pDataSkillBuff { private set; get; } = null;
     public GameData_Gacha     pDataGacha     { private set; get; } = null;
     public GameData_Inventory pDataInventory { private set; get; } = null;
     public GameData_Missions  pDataMissions  { private set; get; } = null;    
@@ -45,6 +46,7 @@ public class GameData : MonoBehaviour
         //
         pPlayerInfo    = new GameData_PlayerInfo();
         pDataCharacter = new GameData_Character ();
+        pDataSkillBuff = new GameData_SkillBuff ();
         pDataGacha     = new GameData_Gacha     ();
         pDataInventory = new GameData_Inventory ();
         pDataMissions  = new GameData_Missions  ();

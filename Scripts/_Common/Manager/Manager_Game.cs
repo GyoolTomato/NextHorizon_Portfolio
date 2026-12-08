@@ -6,6 +6,9 @@ using MEC;
 public class Manager_Game : MonoBehaviour
 {
     //
+    static Manager_Game _instance;
+
+    //
     double _tckSecUpdateTime = 0d;
 
     static ESceneType _nowScene;
@@ -21,6 +24,13 @@ public class Manager_Game : MonoBehaviour
     /// </summary>
     private void Awake()
     {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        _instance = this;
         DontDestroyOnLoad(gameObject);
     }
 
@@ -29,6 +39,9 @@ public class Manager_Game : MonoBehaviour
     /// </summary>
     void Start()
     {
+        if (_instance != null && _instance != this)
+            return;
+
         LogoScene.Init();
     }
 

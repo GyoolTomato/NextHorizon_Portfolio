@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class Panel_BattleController : Panel_Base
 {
+    [SerializeField] Image _portrait;
     [SerializeField] TextMeshProUGUI _title;
     [SerializeField] TextMeshProUGUI _remainTime;
     [SerializeField] RectTransform _barHP;
@@ -45,6 +46,7 @@ public class Panel_BattleController : Panel_Base
         _player = GameData.Instance.pDataInGame.pPlayer;
 
         //
+        _portrait.sprite = Manager_Resources.Instance.GetCharacterSprite(ECharacterImageType.Icon, GameData.Instance.pPlayerInfo.pPortrait);
         _barHP.localScale = Vector3.one;
         _valueHP.text = Manager_Character.Instance.GetTotalStat(_player, ECharacterStats.HP).ToString();
 
@@ -91,7 +93,7 @@ public class Panel_BattleController : Panel_Base
         _valueHP.text = (_player.pComStats.pHp < 0 ? 0 : _player.pComStats.pHp).ToString();
 
         //
-        var direction = Vector3.forward * _joyStick.Vertical + Vector3.right * _joyStick.Horizontal;
+        var direction = Vector3.up * _joyStick.Vertical + Vector3.right * _joyStick.Horizontal;
        _player.transform.position += direction * _player.pComStats.pSpeed * Manager_Game.pGameSpeed * Time.deltaTime;
 
         if (_joyStick.Vertical == 0f && _joyStick.Horizontal == 0f)

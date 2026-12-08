@@ -11,6 +11,9 @@ public class _103_CharacterSkills
         public int title { private set; get; }
         public int description { private set; get; }
         public ESkillType type { private set; get; }
+        public ESkillForm form { private set; get; }
+        public string effect { private set; get; }
+        public float range { private set; get; }
         public double parameter0 { private set; get; }
         public double parameter1 { private set; get; }
         public double parameter2 { private set; get; }
@@ -23,12 +26,15 @@ public class _103_CharacterSkills
         public double parameter9 { private set; get; }
 
         [JsonConstructor]
-        public Values(int key,int title,int description,ESkillType type,double parameter0,double parameter1,double parameter2,double parameter3,double parameter4,double parameter5,double parameter6,double parameter7,double parameter8,double parameter9)
+        public Values(int key,int title,int description,ESkillType type,ESkillForm form,string effect,float range,double parameter0,double parameter1,double parameter2,double parameter3,double parameter4,double parameter5,double parameter6,double parameter7,double parameter8,double parameter9)
         {
             this.key = key;
             this.title = title;
             this.description = description;
             this.type = type;
+            this.form = form;
+            this.effect = effect;
+            this.range = range;
             this.parameter0 = parameter0;
             this.parameter1 = parameter1;
             this.parameter2 = parameter2;
