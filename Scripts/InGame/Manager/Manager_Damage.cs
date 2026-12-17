@@ -13,7 +13,8 @@ public class Manager_Damage : Singleton<Manager_Damage>
     struct DamageRequest
     {
         //
-        public int _skillKey;
+        public ESkillType _skillType;
+        public EBuffType _buffType;
         public Character _owner;
         public Character _target;
         public int _damage;
@@ -24,9 +25,10 @@ public class Manager_Damage : Singleton<Manager_Damage>
         /// </summary>
         /// <param name="target"></param>
         /// <param name="damage"></param>
-        public DamageRequest(int skillKey, Character owner, Character target, int damage)
+        public DamageRequest(ESkillType skillType, EBuffType buffType, Character owner, Character target, int damage)
         {
-            _skillKey = skillKey;
+            _skillType = skillType;
+            _buffType = buffType;
             _owner = owner;
             _target = target;
             _damage = damage;
@@ -47,10 +49,10 @@ public class Manager_Damage : Singleton<Manager_Damage>
     /// <param name="owner"></param>
     /// <param name="target"></param>
     /// <param name="damage"></param>
-    public void AddDamage(int skillKey, Character owner, Character target, float damagePercent)
+    public void AddDamage(ESkillType skillType, EBuffType buffType, Character owner, Character target, float damagePercent)
     {
         //
-        AddDamage(skillKey, owner, owner.pComStats.pAtk, owner.pComStats.pCriRate, owner.pComStats.pCriDmg, owner.pComStats.pFocus, target, damagePercent);
+        AddDamage(skillType, buffType, owner, owner.pComStats.pAtk, owner.pComStats.pCriRate, owner.pComStats.pCriDmg, owner.pComStats.pFocus, target, damagePercent);
     }
 
     /// <summary>
@@ -61,10 +63,10 @@ public class Manager_Damage : Singleton<Manager_Damage>
     /// <param name="criDmg"></param>
     /// <param name="target"></param>
     /// <param name="damagePercent"></param>
-    public void AddDamage(int skillKey, int atk, int criRate, float criDmg, int focus, Character target, float damagePercent)
+    public void AddDamage(ESkillType skillType, EBuffType buffType, int atk, int criRate, float criDmg, int focus, Character target, float damagePercent)
     {
         //
-        AddDamage(skillKey, null, atk, criRate, criDmg, focus, target, damagePercent);
+        AddDamage(skillType, buffType, null, atk, criRate, criDmg, focus, target, damagePercent);
     }
 
     /// <summary>
@@ -75,7 +77,7 @@ public class Manager_Damage : Singleton<Manager_Damage>
     /// <param name="criDmg"></param>
     /// <param name="target"></param>
     /// <param name="damagePercent"></param>
-    void AddDamage(int skillKey, Character owner, int atk, int criRate, float criDmg, int focus, Character target, float damagePercent)
+    void AddDamage(ESkillType skillType, EBuffType buffType, Character owner, int atk, int criRate, float criDmg, int focus, Character target, float damagePercent)
     {
         //
         var avoidValue = target.pComStats.pAvoid - focus;
@@ -94,7 +96,7 @@ public class Manager_Damage : Singleton<Manager_Damage>
         }
 
         //
-        _damages.Enqueue(new DamageRequest(skillKey, owner, target, Mathf.FloorToInt(damage)));
+        _damages.Enqueue(new DamageRequest(skillType, buffType, owner, target, Mathf.FloorToInt(damage)));
     }
 
     /// <summary>
@@ -116,9 +118,13 @@ public class Manager_Damage : Singleton<Manager_Damage>
                 //
                 if (data._target.pComStats.IsDead() == false)
                 {
-                    ObserverTracker<DamageTaken>.Instance.Broadcast(new DamageTaken(data._skillKey, data._owner, data._target, data._damage));
+                    if (ProgramSettings.Instance.IsImmortal_Ally && data._target.pData.pAllyType == EAllyType.Ally ||
+                        ProgramSettings.Instance.IsImmortal_Enemy && data._target.pData.pAllyType == EAllyType.Enemy)
+                    {
+                        continue;
+                    }
 
-                    data._target.Damage(data._damage);
+                    data._target.pComStats.AddDamage(data._skillType, data._buffType, data._owner, data._damage);
                 }
             }
         }

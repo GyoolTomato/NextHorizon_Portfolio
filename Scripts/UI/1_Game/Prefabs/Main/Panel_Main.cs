@@ -8,9 +8,10 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.UI;
 
-public class Panel_Main : Panel_Base
+public class Panel_Main : Panel_Base, Observer.IObserver<Observer.PortraitChangedEvent>
 {
     //
+    [SerializeField] Image _lobbyCharacter = null;
     [SerializeField] RectTransform _rtPlayerInfo = null;
     [SerializeField] RectTransform _rtTopLeft = null;
     [SerializeField] RectTransform _rtTopRight_Top = null;
@@ -45,6 +46,15 @@ public class Panel_Main : Panel_Base
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="data"></param>
+    public void OnEvent(Observer.PortraitChangedEvent data)
+    {
+        Refresh();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
     public override void Init()
     {
         //
@@ -55,6 +65,9 @@ public class Panel_Main : Panel_Base
 
         //
         Refresh();
+
+        //
+        Observer.ObserverTracker<Observer.PortraitChangedEvent>.Instance.Subscribe(this);
     }
 
     /// <summary>
@@ -63,6 +76,7 @@ public class Panel_Main : Panel_Base
     public override void Refresh()
     {
         //
+        _lobbyCharacter.sprite = Manager_Resources.Instance.GetCharacterSprite(ECharacterImageType.FullBody, GD.pPlayerInfo.pPortrait);
         _playerLevel.text = GD.pPlayerInfo.pLevel.ToString();
         _playerName.text = GD.pPlayerInfo.pUserNickName;
         _playerExp.text = string.Format("{0} / {1}", GD.pPlayerInfo.pExp, Manager_Table.Instance.GetPlayerLevelInfo(GD.pPlayerInfo.pLevel).expToNextLevel);
@@ -76,6 +90,16 @@ public class Panel_Main : Panel_Base
         {
             item.ChangeText();
         }
+    }
+
+    public override void Hide()
+    {
+        //
+        //
+        Observer.ObserverTracker<Observer.PortraitChangedEvent>.Instance.Unsubscribe(this);
+
+        //
+        base.Hide();
     }
 
     /// <summary>

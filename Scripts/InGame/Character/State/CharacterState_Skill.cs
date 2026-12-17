@@ -19,6 +19,15 @@ public class CharacterState_Skill : CharacterState
     {
         //
         base.Enter();
+
+        //
+        if (_character.pDicSkills.ContainsKey(_character.pActiveSkillType))
+        {
+            _character.pDicSkills[_character.pActiveSkillType].OnActive();
+        }
+
+        //
+        _character.ChangeState(ECharacterState.Idle);
     }
 
     /// <summary>

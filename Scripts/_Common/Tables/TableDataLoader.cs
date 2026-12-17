@@ -35,8 +35,8 @@ namespace Data
         public List<_112_ArmorLevel.Values> _list_112_ArmorLevel = new List<_112_ArmorLevel.Values>();
         public Dictionary<int, _113_Projectile.Values> _dic_113_Projectile = new Dictionary<int, _113_Projectile.Values>();
         public List<_113_Projectile.Values> _list_113_Projectile = new List<_113_Projectile.Values>();
-        public Dictionary<int, _114_Skill.Values> _dic_114_Skill = new Dictionary<int, _114_Skill.Values>();
-        public List<_114_Skill.Values> _list_114_Skill = new List<_114_Skill.Values>();
+        public Dictionary<int, _114_Effect.Values> _dic_114_Effect = new Dictionary<int, _114_Effect.Values>();
+        public List<_114_Effect.Values> _list_114_Effect = new List<_114_Effect.Values>();
         public Dictionary<int, _115_Buff.Values> _dic_115_Buff = new Dictionary<int, _115_Buff.Values>();
         public List<_115_Buff.Values> _list_115_Buff = new List<_115_Buff.Values>();
         public Dictionary<int, _700_StageList.Values> _dic_700_StageList = new Dictionary<int, _700_StageList.Values>();
@@ -155,11 +155,11 @@ namespace Data
                 _list_113_Projectile.Add(item);
                 _dic_113_Projectile.Add(item.key, item);
             }
-            var temp_114_Skill = JsonConvert.DeserializeObject<List<_114_Skill.Values>>(Manager_Addressable.Instance.GetTable("Assets/Tables/_114_Skill.bytes").text);
-            foreach (var item in temp_114_Skill)
+            var temp_114_Effect = JsonConvert.DeserializeObject<List<_114_Effect.Values>>(Manager_Addressable.Instance.GetTable("Assets/Tables/_114_Effect.bytes").text);
+            foreach (var item in temp_114_Effect)
             {
-                _list_114_Skill.Add(item);
-                _dic_114_Skill.Add(item.key, item);
+                _list_114_Effect.Add(item);
+                _dic_114_Effect.Add(item.key, item);
             }
             var temp_115_Buff = JsonConvert.DeserializeObject<List<_115_Buff.Values>>(Manager_Addressable.Instance.GetTable("Assets/Tables/_115_Buff.bytes").text);
             foreach (var item in temp_115_Buff)

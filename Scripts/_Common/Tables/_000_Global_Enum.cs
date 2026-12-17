@@ -333,3 +333,25 @@ public enum ESkillTrigger
     ShieldGranted,
     End
 }
+
+public enum EEffect
+{
+    None,
+    Explosion,
+    ExplosionSmog,
+    HealBuff,
+    HealerPulse,
+    Laser,
+    LaserWithCircle,
+    MagicBuff,
+    MagicionCircle,
+    MagicShield,
+    Thunder,
+    WindBuff_1,
+    WindBuff_2,
+    Heal,
+    Reinforce,
+    Shield,
+    Hit,
+    End
+}

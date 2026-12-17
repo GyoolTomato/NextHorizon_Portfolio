@@ -10,7 +10,6 @@ public class Com_Title_Login : Com_Base
     [SerializeField] GameObject _btnLogOut;
     [SerializeField] TextMeshProUGUI _txtLogInType;
     [SerializeField] GameObject _btnMessageForPlayGame;
-    [SerializeField] TextMeshProUGUI _txtMessage;
 
     //
     public enum EState
@@ -37,7 +36,6 @@ public class Com_Title_Login : Com_Base
         _btnLogOut.SetActive(false);
         _txtLogInType.gameObject.SetActive(false);
         _btnMessageForPlayGame.SetActive(false);
-        _txtMessage.gameObject.SetActive(false);
 
         //
         SetState(GetCurrentLogInType());
@@ -90,17 +88,11 @@ public class Com_Title_Login : Com_Base
         _btnLogOut              .SetActive(state == EState.LogIn_Google || state == EState.LogIn_Guest);
         _txtLogInType.gameObject.SetActive(state != EState.None);
         _btnMessageForPlayGame  .SetActive(state != EState.None && state != EState.Loading);
-        _txtMessage  .gameObject.SetActive(state != EState.None);
 
         if (_txtLogInType.gameObject.activeSelf)
         {
             EState loginState = state == EState.Loading ? GetCurrentLogInType() : state;
             _txtLogInType.text = loginState == EState.LogIn_Guest ? "Guest Log In" : "Google Log In";
-        }
-        
-        if (_txtMessage.gameObject.activeSelf)
-        {
-            _txtMessage.text = state != EState.Loading ? "Press Touch For Play Game" : "Loading...";
         }
     }
 

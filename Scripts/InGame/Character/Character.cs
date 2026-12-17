@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.TextCore.Text;
 
 public class Character : MonoBehaviour
@@ -27,14 +28,16 @@ public class Character : MonoBehaviour
     //
     CharacterAnim _comAnim;
     CharacterStats _comStats;
-    SkillBase[] _skills;
-
+    
     //
     public CharacterAnim pComAnim => _comAnim;
     public CharacterStats pComStats => _comStats;
     public CharacterState pCurState { private set; get; }
 
     public DataInGameCharacter pData { private set; get; }
+    public ESkillType pActiveSkillType { private set; get; }
+    public Dictionary<ESkillType, SkillBase> pDicSkills { set; get; }
+    public Dictionary<EBuffType, List<BuffBase>> pDicBuffs { set; get; }
 
 
     /// <summary>
@@ -59,6 +62,14 @@ public class Character : MonoBehaviour
 
         //
         pData = data;
+        pDicSkills = new Dictionary<ESkillType, SkillBase>();
+        pDicBuffs = new Dictionary<EBuffType, List<BuffBase>>();
+
+        Manager_Skill.AddSkill(this, pData.pData.pTableInfo.activeSkill, 1, 1, 1, 1, 1, 1);
+        Manager_Skill.AddSkill(this, pData.pData.pTableInfo.passiveSkill_0, 1, 1, 1, 1, 1);
+        Manager_Skill.AddSkill(this, pData.pData.pTableInfo.passiveSkill_1, 1, 1, 1, 1, 1);
+        var activeSkill = _103_CharacterSkills.GetItem(pData.pData.pTableInfo.activeSkill);
+        pActiveSkillType = activeSkill != null ? activeSkill.type : ESkillType.None;
 
         //
         _comAnim = new CharacterAnim(_animator, _pivotAnim);
@@ -81,6 +92,7 @@ public class Character : MonoBehaviour
         pCurState = null;
 
         pData = null;
+        pDicBuffs.Clear();
         _comAnim = null;
         _comStats = null;
     }
@@ -117,26 +129,9 @@ public class Character : MonoBehaviour
     /// 
     /// </summary>
     /// <returns></returns>
-    public bool Heal(int value)
+    public void DoActiveSkill()
     {
-        _comStats.AddDamage(-value);
-
-        return true;
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <returns></returns>
-    public bool Damage(int value)
-    {
-        //
-        _comStats.AddDamage(value);
-
-        if (_comStats.IsDead())
-            DoDie();
-
-        return true;
+        ChangeState(ECharacterState.Skill);
     }
 
     /// <summary>
@@ -226,9 +221,18 @@ public class Character : MonoBehaviour
         _statusBar.UpdateStat();
 
         //
-        foreach (var item in _skills)
+        foreach (var item in pDicSkills)
         {
-            item.Update();
+            item.Value.Update();
+        }
+
+        //
+        foreach (var item in pDicBuffs)
+        {
+            foreach (var buff in item.Value)
+            {
+                buff.Update();
+            }            
         }
     }
 }

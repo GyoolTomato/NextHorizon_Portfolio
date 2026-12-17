@@ -5,6 +5,17 @@ using UnityEngine;
 
 public class Panel_Characters : Panel_Slots<Com_Characters_Slot>
 {
+    internal const int AvailableCharacterKey = 1020001;
+
+    internal static bool CanSelectCharacter(DataCharacter character)
+    {
+        if (character?.pTableInfo?.key == AvailableCharacterKey)
+            return true;
+
+        Manager_UI.Instance.ShowMessageBox("준비중", "이 캐릭터는 준비중입니다.", Panel_MessageBox.EType.OK);
+        return false;
+    }
+
     //
     public enum EViewMode
     {
@@ -71,6 +82,9 @@ public class Panel_Characters : Panel_Slots<Com_Characters_Slot>
     /// </summary>
     void OnBtnSlot(Com_Characters_Slot slot)
     {
+        if (!CanSelectCharacter(slot.pData))
+            return;
+
         var panel = Manager_UI.Instance.ShowPanel(EPanelType.CharacterInfo) as Panel_CharacterInfo;
         panel.Init(slot.pData);
     }

@@ -15,6 +15,7 @@ public class Com_Characters_Slot : Com_Base
 
     //    
     Action<Com_Characters_Slot> _onBtnSlot = null;
+    Image _unavailableDim;
 
     //
     public DataCharacter pData = null;
@@ -30,6 +31,8 @@ public class Com_Characters_Slot : Com_Base
     {
         //
         pData = character;
+        SetUnavailableDim(character?.pTableInfo != null &&
+            character.pTableInfo.key != Panel_Characters.AvailableCharacterKey);
         if (pData == null)
         {
             return;
@@ -79,4 +82,28 @@ public class Com_Characters_Slot : Com_Base
     {
         _onBtnSlot?.Invoke(this);
     }
+
+    void SetUnavailableDim(bool isUnavailable)
+    {
+        if (_unavailableDim == null)
+        {
+            if (!isUnavailable)
+                return;
+
+            var dim = new GameObject("UnavailableDim", typeof(RectTransform), typeof(Image));
+            var rect = (RectTransform)dim.transform;
+            rect.SetParent(transform, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+
+            _unavailableDim = dim.GetComponent<Image>();
+            _unavailableDim.color = new Color32(0, 0, 0, 155);
+            _unavailableDim.raycastTarget = false;
+        }
+
+        _unavailableDim.gameObject.SetActive(isUnavailable);
+    }
+
 }

@@ -64,12 +64,16 @@ public class Panel_Formation : Panel_Slots<Com_Characters_Slot>
 
         //
         _stageInfo = stageInfo;
+        _data = null;
 
         //
         _title.Init(OnBtnClose);
         _btnConfirm.SetActive(true);
         _btnConfirm.SetBtn(() =>
         {
+            if (!CanSelectCharacter(_data))
+                return;
+
             var stageMonster = _701_StageMonster.GetItem(stageInfo.pTableInfo.monsterTable);
             if (stageMonster == null)
             {
@@ -84,15 +88,19 @@ public class Panel_Formation : Panel_Slots<Com_Characters_Slot>
 
         //
         DeactiveSlots();
+        Com_Characters_Slot availableSlot = null;
         foreach (var item in GameData.Instance.pDataCharacter.pCharacters)
         {
             var slot = ActivateSlot();
             slot.Init(item, _viewMode, OnBtnSlot);
+            slot.SetSelected(false);
+            if (item.pTableInfo.key == AvailableCharacterKey)
+                availableSlot = slot;
         }
 
         //
-        if (pSlots.Count >= 1)
-            OnBtnSlot(pSlots[0]);
+        if (availableSlot != null)
+            OnBtnSlot(availableSlot);
     }
 
     /// <summary>
@@ -105,6 +113,9 @@ public class Panel_Formation : Panel_Slots<Com_Characters_Slot>
         {
             slot.SetValue(_viewMode);
         }
+
+        if (_data == null)
+            return;
 
         //
         _name.text = Manager_UI.Instance.GetTextCharacter(_data.pTableInfo.name);
@@ -147,6 +158,9 @@ public class Panel_Formation : Panel_Slots<Com_Characters_Slot>
     /// </summary>
     void OnBtnSlot(Com_Characters_Slot slot)
     {
+        if (!CanSelectCharacter(slot.pData))
+            return;
+
         //
         _data = slot.pData;
 

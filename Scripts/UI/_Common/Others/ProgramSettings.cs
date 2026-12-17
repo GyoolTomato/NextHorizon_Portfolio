@@ -27,6 +27,10 @@ class ProgramSettings : ScriptableObject
     [SerializeField] private string TestServerAddress;
     [SerializeField] private string[] ServerAddress;
     [SerializeField] private string DeviceUID;
+
+    [Header("Debug")]
+    public bool IsImmortal_Ally;
+    public bool IsImmortal_Enemy;
     //[SerializeField] private bool IsLocalTestMode;
 
     //

@@ -17,6 +17,7 @@ public class Manager_Addressable : Singleton<Manager_Addressable>
     Dictionary<string, Sprite> _dicSprites = null;
     Dictionary<int, GameObject> _dicCharacters = null;
     Dictionary<int, GameObject> _dicProjectiles = null;
+    Dictionary<int, GameObject> _dicEffect = null;
 
     //
     public bool pIsAcceptedDownload { private set; get; }
@@ -35,6 +36,12 @@ public class Manager_Addressable : Singleton<Manager_Addressable>
         pIsInit = false;
         pIsAcceptedDownload = false;
 
+        //
+        _dicCharacters = new();
+        _dicProjectiles = new();
+        _dicEffect = new();
+
+        //
         Timing.RunCoroutine(CoInitAddressable());
     }
 
@@ -236,8 +243,9 @@ public class Manager_Addressable : Singleton<Manager_Addressable>
         yield return Timing.WaitUntilDone(Timing.RunCoroutine(LoadAssets_Panel()));
         yield return Timing.WaitUntilDone(Timing.RunCoroutine(LoadAssets_Tables()));
         yield return Timing.WaitUntilDone(Timing.RunCoroutine(LoadAssets_Sprites()));
-        yield return Timing.WaitUntilDone(Timing.RunCoroutine(LoadAssets_Character()));
-        yield return Timing.WaitUntilDone(Timing.RunCoroutine(LoadAssets_Projectile()));
+        yield return Timing.WaitUntilDone(Timing.RunCoroutine(LoadAssets_GameObject("Characters", _dicCharacters)));
+        yield return Timing.WaitUntilDone(Timing.RunCoroutine(LoadAssets_GameObject("Projectile", _dicProjectiles)));
+        yield return Timing.WaitUntilDone(Timing.RunCoroutine(LoadAssets_GameObject("Effect", _dicEffect)));
 
         pIsInit = true;
     }
@@ -553,14 +561,13 @@ public class Manager_Addressable : Singleton<Manager_Addressable>
     /// <summary>
     /// 
     /// </summary>
-    IEnumerator<float> LoadAssets_Character()
+    IEnumerator<float> LoadAssets_GameObject(string label, Dictionary<int, GameObject> dic)
     {
         //
-        _dicCharacters ??= new Dictionary<int, GameObject>();
-        _dicCharacters.Clear();
+        dic.Clear();
 
         //
-        var handle = Addressables.LoadResourceLocationsAsync("Characters", typeof(GameObject));
+        var handle = Addressables.LoadResourceLocationsAsync(label, typeof(GameObject));
         while (handle.IsDone == false)
         {
             yield return Timing.WaitForOneFrame;
@@ -611,7 +618,7 @@ public class Manager_Addressable : Singleton<Manager_Addressable>
                         //
                         if (item.handle.Status != AsyncOperationStatus.Succeeded)
                         {
-                            Debug.LogError($"Addressables 스프라이트 에셋 로드 실패. Key: {item.key}, 상태: {item.handle.Status}, 오류: {item.handle.OperationException}");
+                            Debug.LogError($"Addressables 에셋 로드 실패. Key: {item.key}, 상태: {item.handle.Status}, 오류: {item.handle.OperationException}");
 
                             //
                             foreach (var item2 in loadList)
@@ -631,13 +638,13 @@ public class Manager_Addressable : Singleton<Manager_Addressable>
                     //
                     foreach (var item in loadList)
                     {
-                        if (_dicCharacters.ContainsKey(item.key))
+                        if (dic.ContainsKey(item.key))
                         {
-                            Debug.LogError($"Exist '_dicCharacters' Type : {item.key}");
+                            Debug.LogError($"Exist 'dic' Type : {item.key}");
                             continue;
                         }
 
-                        _dicCharacters.Add(item.key, item.handle.Result);
+                        dic.Add(item.key, item.handle.Result);
                     }
                 }
                 break;
@@ -645,112 +652,7 @@ public class Manager_Addressable : Singleton<Manager_Addressable>
                 {
                     Addressables.Release(handle);
 
-                    Debug.LogError($"Addressables 스프라이트 리소스 위치 조회 실패. 상태: {handle.Status}, 오류: {handle.OperationException}");
-
-                    yield break;
-                }
-        }
-
-        //
-        Addressables.Release(handle);
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    IEnumerator<float> LoadAssets_Projectile()
-    {
-        //
-        _dicProjectiles ??= new Dictionary<int, GameObject>();
-        _dicProjectiles.Clear();
-
-        //
-        var handle = Addressables.LoadResourceLocationsAsync("Projectile", typeof(GameObject));
-        while (handle.IsDone == false)
-        {
-            yield return Timing.WaitForOneFrame;
-        }
-
-        //
-        switch (handle.Status)
-        {
-            case AsyncOperationStatus.Succeeded:
-                {
-                    //
-                    var loadList = new List<(int key, AsyncOperationHandle<GameObject> handle)>();
-                    foreach (var item in handle.Result)
-                    {
-                        //
-                        //var name = Path.GetFileNameWithoutExtension(item.PrimaryKey);
-                        if (int.TryParse(item.PrimaryKey, out int result))
-                        {
-                            loadList.Add((result, Addressables.LoadAssetAsync<GameObject>(item.PrimaryKey)));
-                        }
-                    }
-
-                    //
-                    while (true)
-                    {
-                        var isAllDone = true;
-
-                        foreach (var item in loadList)
-                        {
-                            if (item.handle.IsDone == false)
-                            {
-                                isAllDone = false;
-                                break;
-                            }
-                        }
-
-                        if (isAllDone == true)
-                        {
-                            break;
-                        }
-
-                        yield return Timing.WaitForOneFrame;
-                    }
-
-                    //
-                    foreach (var item in loadList)
-                    {
-                        //
-                        if (item.handle.Status != AsyncOperationStatus.Succeeded)
-                        {
-                            Debug.LogError($"Addressables 스프라이트 에셋 로드 실패. Key: {item.key}, 상태: {item.handle.Status}, 오류: {item.handle.OperationException}");
-
-                            //
-                            foreach (var item2 in loadList)
-                            {
-                                if (item2.handle.IsValid())
-                                {
-                                    Addressables.Release(item2.handle);
-                                }
-                            }
-
-                            Addressables.Release(handle);
-
-                            yield break;
-                        }
-                    }
-
-                    //
-                    foreach (var item in loadList)
-                    {
-                        if (_dicProjectiles.ContainsKey(item.key))
-                        {
-                            Debug.LogError($"Exist '_dicProjectiles' Type : {item.key}");
-                            continue;
-                        }
-
-                        _dicProjectiles.Add(item.key, item.handle.Result);
-                    }
-                }
-                break;
-            default:
-                {
-                    Addressables.Release(handle);
-
-                    Debug.LogError($"Addressables 스프라이트 리소스 위치 조회 실패. 상태: {handle.Status}, 오류: {handle.OperationException}");
+                    Debug.LogError($"Addressables 리소스 위치 조회 실패. 상태: {handle.Status}, 오류: {handle.OperationException}");
 
                     yield break;
                 }
@@ -852,5 +754,20 @@ public class Manager_Addressable : Singleton<Manager_Addressable>
 
         //
         return _dicProjectiles[key];
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="key"></param>
+    /// <returns></returns>
+    public GameObject GetEffect(int key)
+    {
+        //
+        if (_dicEffect.ContainsKey(key) == false)
+            return null;
+
+        //
+        return _dicEffect[key];
     }
 }

@@ -51,7 +51,7 @@ public class Panel_BattleController : Panel_Base
         _valueHP.text = Manager_Character.Instance.GetTotalStat(_player, ECharacterStats.HP).ToString();
 
         //
-        _activeSkill   .Init(GameData.Instance.pDataInGame.pDataPlayer.pData.pTableInfo.activeSkill);
+        _activeSkill   .Init(GameData.Instance.pDataInGame.pDataPlayer.pData.pTableInfo.activeSkill, _player.DoActiveSkill);
         _passiveSkill_0.Init(GameData.Instance.pDataInGame.pDataPlayer.pData.pTableInfo.passiveSkill_0);
         _passiveSkill_1.Init(GameData.Instance.pDataInGame.pDataPlayer.pData.pTableInfo.passiveSkill_1);
     }

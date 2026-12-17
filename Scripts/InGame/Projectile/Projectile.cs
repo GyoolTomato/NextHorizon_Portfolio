@@ -140,8 +140,8 @@ public class Projectile : MonoBehaviour
                 Debug.Log("aaaa");
             }
 
-            if (_owner != null) Manager_Damage.Instance.AddDamage(0, _owner, target, _damage);
-            else                Manager_Damage.Instance.AddDamage(0, _atk, _criRate, _criDmg, _focus, target, _damage);
+            if (_owner != null) Manager_Damage.Instance.AddDamage(ESkillType.None, EBuffType.None, _owner, target, _damage);
+            else                Manager_Damage.Instance.AddDamage(ESkillType.None, EBuffType.None, _atk, _criRate, _criDmg, _focus, target, _damage);
             Manager_InGamePool.Instance.RemoveProjectile(_tableInfo.key, gameObject);
         }
     }
